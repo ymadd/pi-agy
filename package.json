@@ -1,0 +1,66 @@
+{
+  "name": "@ymadd/pi-agy",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Google Antigravity (agy CLI) as pi models over ACP: streamed thoughts and tool steps, permission prompts, quota status and an MCP bridge back into pi",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yamato Kobayashi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ymadd/pi-agy.git"
+  },
+  "homepage": "https://github.com/ymadd/pi-agy#readme",
+  "bugs": {
+    "url": "https://github.com/ymadd/pi-agy/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "antigravity",
+    "agy",
+    "gemini",
+    "acp"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "extensions/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/agy/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "scripts": {
+    "pretest": "node scripts/fetch-rlm.mjs",
+    "test": "node --test test/",
+    "prebuild": "node scripts/fetch-rlm.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "piBuild": {
+    "entries": [
+      "extensions/agy/index.ts",
+      "extensions/agy/mcp-child.mjs",
+      "extensions/rlm/kernel.mjs"
+    ],
+    "assets": [
+      "extensions/rlm/kernel.py",
+      "extensions/rlm/vendor/acorn.LICENSE",
+      "extensions/rlm/vendor/README.md"
+    ],
+    "rlmRepo": "ymadd/pi-rlm",
+    "rlmRef": "v0.1.1"
+  }
+}
