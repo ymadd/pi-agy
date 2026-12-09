@@ -20,7 +20,7 @@ pi-agy is published on npm as [`@ymadd/pi-agy`](https://www.npmjs.com/package/@y
 pi install npm:@ymadd/pi-agy
 
 # Or pin a version
-pi install npm:@ymadd/pi-agy@0.2.2
+pi install npm:@ymadd/pi-agy@0.2.3
 
 # Or install for the current project only (written to .pi/settings.json)
 pi install -l npm:@ymadd/pi-agy

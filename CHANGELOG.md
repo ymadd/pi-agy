@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] - 2026-12-09
+
+- The permission check for `python` bridge cells treats `bg(...)` (pi-rlm's background jobs) as a side effect, like `bash(...)`.
+- Bundles pi-rlm 0.1.3.
+
 ## [0.2.2] - 2026-12-09
 
 - agy publishes its quota on `globalThis[Symbol.for("pi.agy.api")]` (`protocol: 1`, `quota(maxAgeMs?)`, `thresholds()`), so other extensions can check the Gemini quota before they start an agy run.

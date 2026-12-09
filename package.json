@@ -1,6 +1,6 @@
 {
   "name": "@ymadd/pi-agy",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "Google Antigravity (agy CLI) as pi models over ACP: streamed thoughts and tool steps, permission prompts, quota status and an MCP bridge back into pi",
   "type": "module",
@@ -61,6 +61,6 @@
       "extensions/rlm/vendor/README.md"
     ],
     "rlmRepo": "ymadd/pi-rlm",
-    "rlmRef": "v0.1.2"
+    "rlmRef": "v0.1.3"
   }
 }

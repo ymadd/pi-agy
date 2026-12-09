@@ -49,6 +49,7 @@ export function stringLiterals(code: string): string[] {
 
 const PY_SIDE_EFFECTS: [RegExp, string][] = [
   [/(?<!(?<![\w.])(?:a?tools|pi_tools|piTools)\.)\bbash\s*\(/, "bash()"], // not tools.bash(): nested tool calls pass the tool_call gates themselves
+  [/(?<![\w.])bg\s*\(/, "bg() background command"],
   [/\bsubprocess\b|\bos\.(system|popen|exec\w*|spawn\w*|fork)\b|\bpty\b/, "process spawn"],
   [/\bos\.(remove|unlink|rmdir|removedirs|rename|renames|replace|chmod|chown|kill|killpg|truncate|symlink|link|makedirs|mkdir|utime|setuid|setgid)\b/, "os file/process change"],
   [/\bshutil\.\w+/, "shutil"],
@@ -63,6 +64,7 @@ const PY_SIDE_EFFECTS: [RegExp, string][] = [
 
 const JS_SIDE_EFFECTS: [RegExp, string][] = [
   [/(?<!(?<![\w.])(?:a?tools|pi_tools|piTools)\.)\bbash\s*\(/, "bash()"], // not tools.bash(): nested tool calls pass the tool_call gates themselves
+  [/(?<![\w.])bg\s*\(/, "bg() background command"],
   [/child_process|\bexec(Sync|File\w*)?\s*\(|\bspawn(Sync)?\s*\(|\bfork\s*\(|Bun\.spawn|Deno\.(run|Command)/, "process spawn"],
   [/\b(writeFile|appendFile|rm|rmdir|unlink|rename|copyFile|cp|mkdir|chmod|chown|symlink|link|truncate|utimes|createWriteStream|open)(Sync)?\s*\(/, "fs change"],
   [/\bfetch\s*\(|\bhttps?\b\s*\.|require\s*\(\s*['"](node:)?(http|https|net|tls|dgram|dns)['"]|WebSocket|XMLHttpRequest/, "network"],
