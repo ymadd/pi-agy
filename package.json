@@ -45,7 +45,7 @@
   },
   "scripts": {
     "pretest": "node scripts/fetch-rlm.mjs",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.ts\"",
     "prebuild": "node scripts/fetch-rlm.mjs",
     "build": "node scripts/build.mjs"
   },
