@@ -20,7 +20,7 @@ pi-agy is published on npm as [`@ymadd/pi-agy`](https://www.npmjs.com/package/@y
 pi install npm:@ymadd/pi-agy
 
 # Or pin a version
-pi install npm:@ymadd/pi-agy@0.2.1
+pi install npm:@ymadd/pi-agy@0.2.2
 
 # Or install for the current project only (written to .pi/settings.json)
 pi install -l npm:@ymadd/pi-agy
@@ -133,6 +133,18 @@ Session bindings (pi session → agy session) are stored in `~/.pi/agent/agy/ses
 ## Context usage
 
 agy reports a turn's token usage as the sum over all of its internal model calls. pi-agy reports the context size of the last call as `totalTokens`, which is what pi uses for its context percentage and auto-compaction. The summed values stay in `input` / `output` / `cacheRead`.
+
+## For extension authors
+
+agy's quota is available to other extensions:
+
+```ts
+const agy = (globalThis as any)[Symbol.for("pi.agy.api")];
+if (agy?.protocol === 1) {
+  const q = await agy.quota();   // { fetchedAt, buckets: [{ id: "gemini-5h" | "gemini-weekly" | ..., remaining: 0..1, reset? }] }
+  agy.thresholds();              // { minFiveHourRemaining, minWeeklyRemaining } from agy.json
+}
+```
 
 ## Development
 

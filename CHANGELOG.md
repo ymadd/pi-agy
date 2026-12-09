@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.2] - 2026-12-09
+
+- agy publishes its quota on `globalThis[Symbol.for("pi.agy.api")]` (`protocol: 1`, `quota(maxAgeMs?)`, `thresholds()`), so other extensions can check the Gemini quota before they start an agy run.
+- Bundles pi-rlm 0.1.2.
+
 ## [0.2.1] - 2026-12-09
 
 - Source is on GitHub; releases are built and published to npm by GitHub Actions (Trusted Publishing, with provenance).

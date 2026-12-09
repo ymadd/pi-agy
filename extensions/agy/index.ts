@@ -98,6 +98,13 @@ export default function (pi: ExtensionAPI) {
   const tracker = new ContextTracker();
   const turns = new Map<string, TurnInfo>();
   const quota = new QuotaCache(() => config.command);
+  // Other extensions (loop's pre-flight check in pi-extensions) read agy's quota through globalThis, so they work
+  // whether agy is loaded from that repo or from the @ymadd/pi-agy package. Protocol 1: { quota(maxAgeMs?), thresholds() }.
+  (globalThis as any)[Symbol.for("pi.agy.api")] = {
+    protocol: 1,
+    quota: (maxAgeMs?: number) => quota.get(maxAgeMs),
+    thresholds: () => ({ minFiveHourRemaining: config.minFiveHourRemaining, minWeeklyRemaining: config.minWeeklyRemaining }),
+  };
   const logLines: string[] = [];
   const log = (line: string) => { logLines.push(`${new Date().toISOString()} ${line}`); if (logLines.length > 200) logLines.shift(); };
 
